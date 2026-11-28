@@ -54,12 +54,12 @@ export function BanDialog({ open, onClose, candidates, reportId, onDone }: {
       <Notice tone="warning">{t('reports.reviewReminder')}</Notice>
       {candidates.length > 1 && (
         <fieldset className="space-y-2">
-          <legend className="mb-1 text-sm font-medium text-slate-700">{t('ban.who')}</legend>
+          <legend className="mb-1 text-sm font-medium text-foreground-2">{t('ban.who')}</legend>
           {candidates.map((c) => (
-            <label key={c.id} className="flex cursor-pointer items-center gap-2 rounded-lg p-2 ring-1 ring-slate-200 has-[:checked]:bg-red-50 has-[:checked]:ring-red-300">
+            <label key={c.id} className="flex cursor-pointer items-center gap-2 rounded-lg p-2 ring-1 ring-border has-[:checked]:bg-danger-soft has-[:checked]:ring-danger/40">
               <input type="radio" name="ban-target" checked={userId === c.id} onChange={() => setUserId(c.id)} className="accent-red-600" />
               <span className="font-medium">{c.full_name}</span>
-              {c.roleLabel && <span className="text-xs text-slate-500">({c.roleLabel})</span>}
+              {c.roleLabel && <span className="text-xs text-muted">({c.roleLabel})</span>}
             </label>
           ))}
         </fieldset>
@@ -157,9 +157,9 @@ export function PasswordReveal({ password, onClose, title }: { password: string 
   };
   return (
     <Modal open={!!password} onClose={onClose} title={title} footer={<Button variant="primary" onClick={onClose}>{t('common.close')}</Button>}>
-      <p className="text-sm text-slate-600">{t('users.tempPasswordHint')}</p>
+      <p className="text-sm text-foreground-2">{t('users.tempPasswordHint')}</p>
       <div className="flex items-center gap-2">
-        <code className="ltr-nums flex-1 rounded-lg bg-slate-100 px-3 py-2 text-center font-mono text-lg tracking-wider select-all">{password}</code>
+        <code className="ltr-nums flex-1 rounded-lg bg-surface-2 px-3 py-2 text-center font-mono text-lg tracking-wider select-all">{password}</code>
         <Button onClick={copy}>{copied ? t('common.copied') : t('common.copy')}</Button>
       </div>
     </Modal>

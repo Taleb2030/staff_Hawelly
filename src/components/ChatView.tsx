@@ -38,12 +38,12 @@ export function ChatView({ messages, mediaUrls, ownerId, names }: Props) {
   if (messages.length === 0) return <Empty>{t('chat.empty')}</Empty>;
 
   return (
-    <div className="space-y-2 rounded-xl bg-[#efeae2] p-3">
+    <div className="space-y-2 rounded-xl chat-wallpaper p-3">
       {messages.map((m, i) => {
         const newDay = i === 0 || dayKey(messages[i - 1].created_at) !== dayKey(m.created_at);
         const separator = newDay && (
           <div className="flex justify-center py-1">
-            <span className="rounded-full bg-white/80 px-3 py-0.5 text-xs text-slate-600 shadow-sm">{dayLabel(m.created_at)}</span>
+            <span className="rounded-full bg-surface/80 px-3 py-0.5 text-xs text-foreground-2 shadow-sm">{dayLabel(m.created_at)}</span>
           </div>
         );
 
@@ -52,7 +52,7 @@ export function ChatView({ messages, mediaUrls, ownerId, names }: Props) {
             <Fragment key={m.id}>
               {separator}
               <div id={`msg-${m.id}`} className="flex justify-center">
-                <span className="rounded-lg bg-slate-200/90 px-3 py-1 text-xs text-slate-700">
+                <span className="rounded-lg bg-surface-2/90 px-3 py-1 text-xs text-foreground-2">
                   {t(`system.${m.system_event}`, { defaultValue: m.system_event ?? '' })} · <span className="ltr-nums">{fmtTime(m.created_at, i18n.language)}</span>
                 </span>
               </div>
@@ -66,17 +66,17 @@ export function ChatView({ messages, mediaUrls, ownerId, names }: Props) {
           <Fragment key={m.id}>
             {separator}
             <div id={`msg-${m.id}`} className={cx('flex', isOwner ? 'justify-start' : 'justify-end')}>
-              <div className={cx('max-w-[85%] rounded-xl px-3 py-2 shadow-sm sm:max-w-[70%]', isOwner ? 'bg-white' : 'bg-[#d9fdd3]')}>
-                <div className="mb-0.5 text-xs font-semibold text-brand-700">{names[m.sender_id ?? ''] ?? '—'}</div>
+              <div className={cx('max-w-[85%] rounded-xl px-3 py-2 shadow-sm sm:max-w-[70%]', isOwner ? 'bg-chat-theirs' : 'bg-chat-mine')}>
+                <div className="mb-0.5 text-xs font-semibold text-link">{names[m.sender_id ?? ''] ?? '—'}</div>
 
                 {replied && (
-                  <a href={`#msg-${replied.id}`} className="mb-1 block rounded-md border-s-4 border-brand-600 bg-slate-900/5 px-2 py-1 text-xs text-slate-600">
+                  <a href={`#msg-${replied.id}`} className="mb-1 block rounded-md border-s-4 border-primary bg-foreground/5 px-2 py-1 text-xs text-foreground-2">
                     <span className="font-medium">{t('chat.replyTo')} {names[replied.sender_id ?? ''] ?? ''}</span>
                     <span className="block truncate">{preview(replied)}</span>
                   </a>
                 )}
 
-                {m.type === 'text' && <p className="whitespace-pre-wrap break-words text-sm text-slate-900">{m.body}</p>}
+                {m.type === 'text' && <p className="whitespace-pre-wrap break-words text-sm text-foreground">{m.body}</p>}
 
                 {m.type === 'image' && m.media_path && (
                   mediaUrls[m.media_path] ? (
@@ -84,7 +84,7 @@ export function ChatView({ messages, mediaUrls, ownerId, names }: Props) {
                       <img src={mediaUrls[m.media_path]} alt={t('chat.image')} className="max-h-72 rounded-lg object-contain" />
                     </button>
                   ) : (
-                    <span className="text-sm text-slate-500">📷 {t('chat.image')}</span>
+                    <span className="text-sm text-muted">📷 {t('chat.image')}</span>
                   )
                 )}
 
@@ -92,13 +92,13 @@ export function ChatView({ messages, mediaUrls, ownerId, names }: Props) {
                   <div className="flex items-center gap-2">
                     {/* Safari يسجّل audio/mp4 و Chrome audio/webm. المتصفح يشغّل ما يدعمه. */}
                     <audio controls preload="metadata" src={mediaUrls[m.media_path]} className="h-10 max-w-64" />
-                    {m.duration_sec != null && <span className="ltr-nums text-xs text-slate-500">{Math.floor(m.duration_sec / 60)}:{String(m.duration_sec % 60).padStart(2, '0')}</span>}
+                    {m.duration_sec != null && <span className="ltr-nums text-xs text-muted">{Math.floor(m.duration_sec / 60)}:{String(m.duration_sec % 60).padStart(2, '0')}</span>}
                   </div>
                 )}
 
-                <div className="mt-1 flex items-center justify-end gap-1 text-[11px] text-slate-500">
+                <div className="mt-1 flex items-center justify-end gap-1 text-[11px] text-chat-meta">
                   <span className="ltr-nums">{fmtTime(m.created_at, i18n.language)}</span>
-                  <span className={m.read_at ? 'text-sky-600' : ''}>{m.read_at ? '✓✓' : '✓'}</span>
+                  <span className={m.read_at ? 'text-verified' : ''}>{m.read_at ? '✓✓' : '✓'}</span>
                 </div>
               </div>
             </div>

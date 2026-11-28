@@ -88,14 +88,14 @@ export function VerificationDetailPage() {
 
           {previous.length > 0 && (
             <Card title={t('verifications.previous')}>
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-border">
                 {previous.map((p) => (
                   <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                     <div className="flex items-center gap-2">
                       <VerifStatusBadge status={p.status} />
-                      {p.reject_reason && <span className="text-slate-700">{p.reject_reason}</span>}
+                      {p.reject_reason && <span className="text-foreground-2">{p.reject_reason}</span>}
                     </div>
-                    <Link to={`/verifications/${p.id}`} className="ltr-nums text-slate-500 hover:underline">{fmtDateTime(p.created_at, lang)}</Link>
+                    <Link to={`/verifications/${p.id}`} className="ltr-nums text-muted hover:underline">{fmtDateTime(p.created_at, lang)}</Link>
                   </li>
                 ))}
               </ul>
@@ -107,14 +107,14 @@ export function VerificationDetailPage() {
           <Card>
             <dl>
               <InfoRow label={t('verifications.fullName')}><span className="font-semibold">{profile.full_name}</span></InfoRow>
-              <InfoRow label={t('profile.username')}><Link to={`/users/${profile.id}`} className="ltr-nums text-brand-700 hover:underline">@{profile.username}</Link></InfoRow>
+              <InfoRow label={t('profile.username')}><Link to={`/users/${profile.id}`} className="ltr-nums text-link hover:underline">@{profile.username}</Link></InfoRow>
               <InfoRow label={t('profile.status')}><UserStatusBadge status={profile.status} /></InfoRow>
               <InfoRow label={t('verifications.whatsapp')}><Phone value={request.whatsapp} /></InfoRow>
               <InfoRow label={t('verifications.submittedAt')}><span className="ltr-nums">{fmtDateTime(request.created_at, lang)}</span></InfoRow>
               {request.passport_number && <InfoRow label={t('verifications.passportNumber')}><span className="ltr-nums font-mono">{request.passport_number}</span></InfoRow>}
               {request.reviewed_by && <InfoRow label={t('verifications.reviewedBy')}>{staffNames[request.reviewed_by]?.full_name ?? '—'}</InfoRow>}
               {request.reviewed_at && <InfoRow label={t('verifications.reviewedAt')}><span className="ltr-nums">{fmtDateTime(request.reviewed_at, lang)}</span></InfoRow>}
-              {request.reject_reason && <InfoRow label={t('verifications.rejectReason')}><span className="text-red-700">{request.reject_reason}</span></InfoRow>}
+              {request.reject_reason && <InfoRow label={t('verifications.rejectReason')}><span className="text-danger">{request.reject_reason}</span></InfoRow>}
             </dl>
             <div className="mt-3"><WhatsappButton phone={request.whatsapp} /></div>
           </Card>

@@ -1,7 +1,7 @@
 // قائمة البلاغات (03 §5). البلاغات التي يكون العضو طرفاً فيها لا تظهر له (RLS).
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Amount, Card, Empty, ErrorBox, Loading, PageHeader, ReportStatusBadge, Tabs, TradeStatusBadge } from '../components/ui';
+import { AnimatedList, Amount, Card, Empty, ErrorBox, Loading, PageHeader, ReportStatusBadge, Tabs, TradeStatusBadge } from '../components/ui';
 import { useAsync } from '../hooks/useAsync';
 import { useRealtimeReload } from '../hooks/useRealtimeReload';
 import { must } from '../lib/api';
@@ -53,15 +53,15 @@ export function ReportsPage() {
       ) : data && data.length === 0 ? (
         <Card><Empty>{t('reports.empty')}</Empty></Card>
       ) : (
-        <ul className="space-y-2">
+        <AnimatedList key={tab} className="space-y-2">
           {data?.map((r) => (
             <li key={r.id}>
-              <Link to={`/reports/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 transition hover:ring-brand-600">
+              <Link to={`/reports/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 shadow-sm ring-1 ring-border transition hover:ring-primary">
                 <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 font-semibold text-slate-900">
+                  <div className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
                     <span>{r.reporter?.full_name}</span>
-                    <span aria-hidden className="inline-block text-slate-400 rtl:rotate-180">→</span>
-                    <span className="text-red-700">{r.reported?.full_name}</span>
+                    <span aria-hidden className="inline-block text-muted rtl:rotate-180">→</span>
+                    <span className="text-danger">{r.reported?.full_name}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-sm">
                     {r.trade && <TradeStatusBadge status={r.trade.status} />}
@@ -70,12 +70,12 @@ export function ReportsPage() {
                 </div>
                 <div className="flex flex-col items-end gap-1 text-sm">
                   {r.trade?.offer && <Amount value={r.trade.amount} currency={r.trade.offer.have_currency} />}
-                  <span className="ltr-nums text-slate-500">{fmtDateTime(r.created_at, i18n.language)}</span>
+                  <span className="ltr-nums text-muted">{fmtDateTime(r.created_at, i18n.language)}</span>
                 </div>
               </Link>
             </li>
           ))}
-        </ul>
+        </AnimatedList>
       )}
     </>
   );

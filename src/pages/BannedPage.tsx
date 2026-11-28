@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useStaff } from '../auth/AuthProvider';
 import { UnbanDialog } from '../components/dialogs';
-import { Button, Card, Empty, ErrorBox, Loading, Notice, PageHeader, Phone, Tabs } from '../components/ui';
+import { AnimatedList, Button, Card, Empty, ErrorBox, Loading, Notice, PageHeader, Phone, Tabs } from '../components/ui';
 import { useAsync } from '../hooks/useAsync';
 import { useStaffNames } from '../hooks/useNames';
 import { must } from '../lib/api';
@@ -48,23 +48,23 @@ export function BannedPage() {
       ) : data && data.length === 0 ? (
         <Card><Empty>{t('banned.empty')}</Empty></Card>
       ) : (
-        <ul className="space-y-2">
+        <AnimatedList key={tab} className="space-y-2">
           {data?.map((b) => (
-            <li key={b.id} className="rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
+            <li key={b.id} className="rounded-xl bg-surface px-4 py-3 shadow-sm ring-1 ring-border">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 space-y-1">
                   <Link to={`/users/${b.user_id}`} className="font-semibold hover:underline">{b.user?.full_name}</Link>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground-2">
                     <span>{t('banned.whatsapp')}: <Phone value={b.whatsapp} /></span>
                     <span>{t('banned.passport')}: <span className="ltr-nums font-mono">{b.passport_number ?? '—'}</span></span>
                   </div>
-                  <p className="text-sm text-slate-800"><span className="text-slate-500">{t('banned.reason')}:</span> {b.reason}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm text-foreground"><span className="text-muted">{t('banned.reason')}:</span> {b.reason}</p>
+                  <p className="text-xs text-muted">
                     {t('banned.bannedBy')}: {staffNames[b.banned_by]?.full_name ?? '—'} · <span className="ltr-nums">{fmtDateTime(b.created_at, lang)}</span>
-                    {b.report_id && <> · <Link to={`/reports/${b.report_id}`} className="text-brand-700 hover:underline">{t('banned.report')} ↗</Link></>}
+                    {b.report_id && <> · <Link to={`/reports/${b.report_id}`} className="text-link hover:underline">{t('banned.report')} ↗</Link></>}
                   </p>
                   {b.lifted_at && (
-                    <p className="text-xs text-emerald-700">
+                    <p className="text-xs text-success">
                       {t('banned.liftedBy')}: {staffNames[b.lifted_by ?? '']?.full_name ?? '—'} · <span className="ltr-nums">{fmtDateTime(b.lifted_at, lang)}</span>
                       {b.lift_reason && <> · {t('banned.liftReason')}: {b.lift_reason}</>}
                     </p>
@@ -76,7 +76,7 @@ export function BannedPage() {
               </div>
             </li>
           ))}
-        </ul>
+        </AnimatedList>
       )}
       {unban && (
         <UnbanDialog

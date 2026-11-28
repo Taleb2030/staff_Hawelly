@@ -48,7 +48,7 @@ export function UsersPage() {
       <PageHeader title={t('users.title')} />
       <div className="mb-4">
         <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('users.searchPlaceholder')} autoFocus />
-        {query.trim().length === 1 && <p className="mt-1 text-xs text-slate-500">{t('users.minChars')}</p>}
+        {query.trim().length === 1 && <p className="mt-1 text-xs text-muted">{t('users.minChars')}</p>}
       </div>
       <ErrorBox error={error} onRetry={reload} />
       {loading && !data ? (
@@ -59,14 +59,14 @@ export function UsersPage() {
         <ul className="grid gap-2 sm:grid-cols-2">
           {data?.map((p) => (
             <li key={p.id}>
-              <Link to={`/users/${p.id}`} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 transition hover:ring-brand-600">
+              <Link to={`/users/${p.id}`} className="flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 shadow-sm ring-1 ring-border transition hover:ring-primary">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 font-semibold">{p.full_name} <VerifiedMark status={p.status} /></div>
-                  <div className="ltr-nums text-sm text-slate-500">@{p.username}</div>
+                  <div className="ltr-nums text-sm text-muted">@{p.username}</div>
                 </div>
                 <div className="flex flex-col items-end gap-1">
                   <UserStatusBadge status={p.status} />
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <div className="flex items-center gap-2 text-xs text-muted">
                     <Stars avg={p.rating_avg} count={p.rating_count} />
                     <span className="ltr-nums">{fmtNumber(p.completed_trades, 0)}</span>
                   </div>

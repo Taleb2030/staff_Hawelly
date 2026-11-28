@@ -122,7 +122,7 @@ export function UserDetailPage() {
                 <InfoRow label={t('banned.reason')}>{activeBan.reason}</InfoRow>
                 <InfoRow label={t('banned.bannedBy')}>{staffNames[activeBan.banned_by]?.full_name ?? '—'}</InfoRow>
                 <InfoRow label={t('banned.bannedAt')}><span className="ltr-nums">{fmtDateTime(activeBan.created_at, lang)}</span></InfoRow>
-                {activeBan.report_id && <InfoRow label={t('banned.report')}><Link to={`/reports/${activeBan.report_id}`} className="text-brand-700 hover:underline">↗</Link></InfoRow>}
+                {activeBan.report_id && <InfoRow label={t('banned.report')}><Link to={`/reports/${activeBan.report_id}`} className="text-link hover:underline">↗</Link></InfoRow>}
               </dl>
             </Card>
           )}
@@ -133,17 +133,17 @@ export function UserDetailPage() {
             {requests.length === 0 ? <Empty>{t('common.none')}</Empty> : (
               <div className="space-y-4">
                 {requests.map((r) => (
-                  <div key={r.id} className="space-y-2 rounded-lg p-3 ring-1 ring-slate-200">
+                  <div key={r.id} className="space-y-2 rounded-lg p-3 ring-1 ring-border">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                       <div className="flex flex-wrap items-center gap-2">
                         <VerifStatusBadge status={r.status} />
                         <Phone value={r.whatsapp} />
-                        {r.passport_number && <span className="ltr-nums font-mono text-slate-700">{r.passport_number}</span>}
+                        {r.passport_number && <span className="ltr-nums font-mono text-foreground-2">{r.passport_number}</span>}
                       </div>
-                      <Link to={`/verifications/${r.id}`} className="ltr-nums text-slate-500 hover:underline">{fmtDateTime(r.created_at, lang)}</Link>
+                      <Link to={`/verifications/${r.id}`} className="ltr-nums text-muted hover:underline">{fmtDateTime(r.created_at, lang)}</Link>
                     </div>
-                    {r.reject_reason && <p className="text-sm text-red-700">{r.reject_reason}</p>}
-                    {r.reviewed_by && <p className="text-xs text-slate-500">{t('verifications.reviewedBy')}: {staffNames[r.reviewed_by]?.full_name ?? '—'}</p>}
+                    {r.reject_reason && <p className="text-sm text-danger">{r.reject_reason}</p>}
+                    {r.reviewed_by && <p className="text-xs text-muted">{t('verifications.reviewedBy')}: {staffNames[r.reviewed_by]?.full_name ?? '—'}</p>}
                     <ImageGrid urls={r.passport_paths.map((p) => photoUrls[p]).filter(Boolean)} />
                   </div>
                 ))}
@@ -153,16 +153,16 @@ export function UserDetailPage() {
 
           <Card title={t('users.reports')}>
             {reports.length === 0 ? <Empty>{t('common.none')}</Empty> : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-border">
                 {reports.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                     <Link to={`/reports/${r.id}`} className="min-w-0 flex-1 hover:underline">
                       <span className="font-medium">{r.reporter_id === profile.id ? t('users.asReporter') : t('users.asReported')}</span>
-                      <span className="text-slate-500"> · {names[r.reporter_id === profile.id ? r.reported_id : r.reporter_id]?.full_name}</span>
-                      <span className="block truncate text-slate-600">{r.description}</span>
+                      <span className="text-muted"> · {names[r.reporter_id === profile.id ? r.reported_id : r.reporter_id]?.full_name}</span>
+                      <span className="block truncate text-foreground-2">{r.description}</span>
                     </Link>
                     <ReportStatusBadge status={r.status} />
-                    <span className="ltr-nums text-slate-500">{fmtDateTime(r.created_at, lang)}</span>
+                    <span className="ltr-nums text-muted">{fmtDateTime(r.created_at, lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -170,19 +170,19 @@ export function UserDetailPage() {
           </Card>
 
           <Card title={t('users.trades')}>
-            <p className="mb-2 text-xs text-slate-500">{t('users.tradesHint')}</p>
+            <p className="mb-2 text-xs text-muted">{t('users.tradesHint')}</p>
             {trades.length === 0 ? <Empty>{t('common.none')}</Empty> : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-border">
                 {trades.map((tr) => {
                   const otherId = tr.owner_id === profile.id ? tr.taker_id : tr.owner_id;
                   return (
                     <li key={tr.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                       <div className="flex items-center gap-2">
                         <TradeStatusBadge status={tr.status} />
-                        <span className="text-slate-700">{tr.owner_id === profile.id ? t('reports.owner') : t('reports.taker')} · {names[otherId]?.full_name}</span>
+                        <span className="text-foreground-2">{tr.owner_id === profile.id ? t('reports.owner') : t('reports.taker')} · {names[otherId]?.full_name}</span>
                       </div>
                       {tr.offer && <Amount value={tr.amount} currency={tr.offer.have_currency} />}
-                      <span className="ltr-nums text-slate-500">{fmtDateTime(tr.started_at, lang)}</span>
+                      <span className="ltr-nums text-muted">{fmtDateTime(tr.started_at, lang)}</span>
                     </li>
                   );
                 })}
@@ -200,7 +200,7 @@ export function UserDetailPage() {
         action={() => invokeFn<{ password: string }>('staff-reset-user-password', { user_id: profile.id })}
         onDone={(r) => { setResetOpen(false); setTempPassword((r as { password: string }).password); }}
       >
-        <p className="text-sm text-slate-700">{t('users.resetConfirm')}</p>
+        <p className="text-sm text-foreground-2">{t('users.resetConfirm')}</p>
       </ConfirmDialog>
       <PasswordReveal password={tempPassword} onClose={() => setTempPassword(null)} title={`${t('users.tempPassword')}: ${profile.full_name}`} />
 

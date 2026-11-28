@@ -1,30 +1,215 @@
 @import "tailwindcss";
 
+/*
+ * حوّلي: نظام الألوان (مشترك بين موقع المستخدمين وموقع اللجنة)
+ * لون أساسي واحد (الأخضر المائل للأزرق = ثقة) + لون مميز ذهبي (من علم موريتانيا).
+ * المحايدات مائلة قليلاً نحو الأخضر. كل الأزواج تحقق WCAG AA (4.5:1 للنص) في الوضعين.
+ * الوضع الداكن يتبع إعداد الهاتف.
+ */
+
 @theme {
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* لون أساسي يوحي بالثقة، ولون مميز لعلامة التوثيق (00 §8) */
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-verified: #0284c7;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(15 36 33 / 0.04), 0 4px 16px -4px rgb(15 36 33 / 0.08);
+  --shadow-float: 0 10px 40px -10px rgb(15 36 33 / 0.25);
 }
 
-html,
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-foreground-2: var(--foreground-2);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-link: var(--link);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-solid: var(--success-solid);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-verified: var(--verified);
+  --color-info-soft: var(--info-soft);
+
+  --color-chat-bg: var(--chat-bg);
+  --color-chat-mine: var(--chat-mine);
+  --color-chat-theirs: var(--chat-theirs);
+  --color-chat-bar: var(--chat-bar);
+  --color-chat-meta: var(--chat-meta);
+}
+
+:root {
+  color-scheme: light;
+  --background: #f3f7f6;
+  --surface: #ffffff;
+  --surface-2: #eaf1ef;
+  --foreground: #0f2421;
+  --foreground-2: #3b4f4c;
+  --muted: #566865;
+  --border: #d6e2df;
+
+  --primary: #0f766e;
+  --primary-hover: #0b5f58;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3f3f0;
+  --link: #0f766e;
+
+  --accent: #a87412;
+  --accent-soft: #fbf1dc;
+  --accent-text: #7f560a;
+
+  --success: #137337;
+  --success-soft: #e6f5ea;
+  --success-solid: #047857;
+  --warning: #9a5806;
+  --warning-soft: #fcf0dc;
+  --danger: #bf2630;
+  --danger-soft: #fceaea;
+  --verified: #02679f;
+  --info-soft: #e4f1f9;
+
+  --chat-bg: #ebe6dd;
+  --chat-mine: #d6f3e5;
+  --chat-theirs: #ffffff;
+  --chat-bar: #f2f4f3;
+  --chat-meta: #4a5d5a;
+
+  --hero-from: #0a4f49;
+  --hero-to: #06302c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #0a1413;
+    --surface: #111f1d;
+    --surface-2: #182927;
+    --foreground: #e4eeec;
+    --foreground-2: #b9c9c6;
+    --muted: #8ea29f;
+    --border: #24403b;
+
+    --primary: #0f7068;
+    --primary-hover: #0c5e57;
+    --primary-foreground: #ffffff;
+    --primary-soft: #12302c;
+    --link: #4fd1c0;
+
+    --accent: #e3b453;
+    --accent-soft: #2e2512;
+    --accent-text: #e3b453;
+
+    --success: #4ade80;
+    --success-soft: #0f2a1b;
+    --success-solid: #047857;
+    --warning: #fbbf24;
+    --warning-soft: #2d2410;
+    --danger: #f87171;
+    --danger-soft: #351719;
+    --verified: #38bdf8;
+    --info-soft: #0d2533;
+
+    --chat-bg: #0c1716;
+    --chat-mine: #124a43;
+    --chat-theirs: #182927;
+    --chat-bar: #111f1d;
+    --chat-meta: #b3c6c2;
+
+    --hero-from: #083f3a;
+    --hero-to: #041f1d;
+  }
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+}
+
 body {
-  background: var(--color-slate-50);
-  color: var(--color-slate-900);
+  color: var(--foreground);
 }
 
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  padding-bottom: env(safe-area-inset-bottom);
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "tnum" 1;
 }
 
 /* الأرقام والمعرّفات والأرقام الهاتفية تبقى من اليسار إلى اليمين داخل النص العربي */
 .ltr-nums {
   direction: ltr;
   unicode-bidi: isolate;
+}
+
+/* خلفية المحادثة: نقاط خفيفة مثل واتساب */
+.chat-wallpaper {
+  background-color: var(--chat-bg);
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* بطاقة البطل: تدرّج اللون الأساسي مع لمعة ذهبية خفيفة */
+.hero-gradient {
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 50%),
+    linear-gradient(135deg, var(--hero-from), var(--hero-to));
+}
+
+/* خلفية شاشات الدخول: أشكال ناعمة تتحرك ببطء */
+.auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--primary-soft), var(--background) 60%);
+}
+.auth-backdrop::before,
+.auth-backdrop::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.auth-backdrop::before {
+  width: 22rem;
+  height: 22rem;
+  inset-block-start: -6rem;
+  inset-inline-end: -6rem;
+  background: color-mix(in oklab, var(--primary) 55%, transparent);
+}
+.auth-backdrop::after {
+  width: 18rem;
+  height: 18rem;
+  inset-block-end: -5rem;
+  inset-inline-start: -5rem;
+  background: color-mix(in oklab, var(--accent) 45%, transparent);
+  animation-duration: 22s;
+}
+@keyframes drift {
+  to { transform: translate3d(2.5rem, 3rem, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -90,28 +90,28 @@ export function MembersPage() {
             const isMe = m.id === me.id;
             const deleted = !!m.deleted_at;
             return (
-              <li key={m.id} className={cx('rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200', deleted && 'opacity-60')}>
+              <li key={m.id} className={cx('rounded-xl bg-surface px-4 py-3 shadow-sm ring-1 ring-border', deleted && 'opacity-60')}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold">{m.full_name}</span>
-                      <span className="ltr-nums text-sm text-slate-500">@{m.username}</span>
+                      <span className="ltr-nums text-sm text-muted">@{m.username}</span>
                       <Badge tone={m.role === 'supervisor' ? 'teal' : 'slate'}>{t(`roles.${m.role}`)}</Badge>
                       {deleted ? <Badge tone="red">{t('members.deleted')}</Badge>
                         : m.is_active ? <Badge tone="green">{t('members.active')}</Badge>
                         : <Badge tone="amber">{t('members.inactive')}</Badge>}
                       {isMe && <Badge tone="blue">{t('common.you')}</Badge>}
                     </div>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground-2">
                       <span>{t('members.actionsCount')}: <span className="ltr-nums">{fmtNumber(m.actions, 0)}</span></span>
                       <span>{t('members.lastActivity')}: <span className="ltr-nums">{fmtDateTime(m.lastActivity, lang)}</span></span>
                       {m.linked_profile_id && (
-                        <span>{t('members.linkedAccount')}: <Link to={`/users/${m.linked_profile_id}`} className="text-brand-700 hover:underline">{data.linked[m.linked_profile_id]?.full_name ?? '—'}</Link></span>
+                        <span>{t('members.linkedAccount')}: <Link to={`/users/${m.linked_profile_id}`} className="text-link hover:underline">{data.linked[m.linked_profile_id]?.full_name ?? '—'}</Link></span>
                       )}
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <Link to={`/logs/all?member=${m.id}`} className="inline-flex items-center rounded-lg px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">{t('members.viewLog')}</Link>
+                    <Link to={`/logs/all?member=${m.id}`} className="inline-flex items-center rounded-lg px-3 py-1.5 text-sm text-foreground-2 ring-1 ring-border hover:bg-surface-2">{t('members.viewLog')}</Link>
                     {!isMe && !deleted && (
                       <>
                         <Button size="sm" onClick={() => setPending({ kind: 'reset', member: m })}>{t('members.resetPassword')}</Button>
@@ -144,8 +144,8 @@ export function MembersPage() {
           afterChange();
         }}
       >
-        {pending?.kind === 'delete' && <p className="text-sm text-slate-700">{t('members.deleteConfirm')}</p>}
-        {pending?.kind === 'reset' && <p className="text-sm text-slate-700">{t('members.resetConfirm')}</p>}
+        {pending?.kind === 'delete' && <p className="text-sm text-foreground-2">{t('members.deleteConfirm')}</p>}
+        {pending?.kind === 'reset' && <p className="text-sm text-foreground-2">{t('members.resetConfirm')}</p>}
       </ConfirmDialog>
 
       <PasswordReveal password={tempPassword?.password ?? null} onClose={() => setTempPassword(null)} title={`${t('users.tempPassword')}: ${tempPassword?.name ?? ''}`} />
@@ -229,22 +229,22 @@ function CreateMemberModal({ open, onClose, onCreated }: { open: boolean; onClos
           </div>
         )}
       </Field>
-      <Field label={<>{t('members.linked')} <span className="text-slate-400">({t('common.optional')})</span></>} hint={t('members.linkedHint')}>
+      <Field label={<>{t('members.linked')} <span className="text-muted">({t('common.optional')})</span></>} hint={t('members.linkedHint')}>
         {(id) => linked ? (
-          <div className="flex items-center justify-between gap-2 rounded-lg bg-brand-50 px-3 py-2 ring-1 ring-brand-100">
-            <span className="text-sm"><span className="font-medium">{linked.full_name}</span> <span className="ltr-nums text-slate-500">@{linked.username}</span></span>
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-primary-soft px-3 py-2 ring-1 ring-primary-soft">
+            <span className="text-sm"><span className="font-medium">{linked.full_name}</span> <span className="ltr-nums text-muted">@{linked.username}</span></span>
             <Button size="sm" variant="ghost" onClick={() => setLinked(null)}>{t('common.clear')}</Button>
           </div>
         ) : (
           <div className="space-y-1">
             <Input id={id} type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('members.searchUser')} />
             {results.length > 0 && (
-              <ul className="max-h-48 overflow-y-auto rounded-lg ring-1 ring-slate-200">
+              <ul className="max-h-48 overflow-y-auto rounded-lg ring-1 ring-border">
                 {results.map((p) => (
                   <li key={p.id}>
-                    <button type="button" onClick={() => setLinked(p)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-sm hover:bg-slate-50">
+                    <button type="button" onClick={() => setLinked(p)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-sm hover:bg-surface-2">
                       <span className="font-medium">{p.full_name}</span>
-                      <span className="ltr-nums text-slate-500">@{p.username}</span>
+                      <span className="ltr-nums text-muted">@{p.username}</span>
                     </button>
                   </li>
                 ))}

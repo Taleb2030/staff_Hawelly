@@ -122,9 +122,9 @@ export function LogsPage({ scope }: { scope: 'mine' | 'all' }) {
       ) : data && data.logs.length === 0 ? (
         <Card><Empty>{t('logs.empty')}</Empty></Card>
       ) : (
-        <div className="overflow-x-auto rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+        <div className="overflow-x-auto rounded-xl bg-surface shadow-sm ring-1 ring-border">
           <table className="w-full min-w-[640px] text-sm">
-            <thead className="bg-slate-50 text-slate-600">
+            <thead className="bg-surface-2 text-foreground-2">
               <tr>
                 <th className="px-3 py-2 text-start font-medium">{t('logs.time')}</th>
                 {scope === 'all' && <th className="px-3 py-2 text-start font-medium">{t('logs.member')}</th>}
@@ -133,28 +133,28 @@ export function LogsPage({ scope }: { scope: 'mine' | 'all' }) {
                 <th className="px-3 py-2 text-start font-medium">{t('logs.note')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {data?.logs.map((l) => {
                 const link = targetLink(l);
                 const label = targetLabel(l, data.names);
                 return (
                   <tr key={l.id} className="align-top">
-                    <td className="ltr-nums px-3 py-2 whitespace-nowrap text-slate-500">{fmtDateTime(l.created_at, lang)}</td>
+                    <td className="ltr-nums px-3 py-2 whitespace-nowrap text-muted">{fmtDateTime(l.created_at, lang)}</td>
                     {scope === 'all' && <td className="px-3 py-2">{staffNames[l.staff_id]?.full_name ?? shortId(l.staff_id)}</td>}
                     <td className="px-3 py-2 font-medium">{t(`logs.actions.${l.action}`)}</td>
                     <td className="px-3 py-2">
-                      {link ? <Link to={link} className="text-brand-700 hover:underline">{label}</Link>
-                        : l.target_user_id ? <Link to={`/users/${l.target_user_id}`} className="text-brand-700 hover:underline">{label}</Link>
+                      {link ? <Link to={link} className="text-link hover:underline">{label}</Link>
+                        : l.target_user_id ? <Link to={`/users/${l.target_user_id}`} className="text-link hover:underline">{label}</Link>
                         : label}
                     </td>
-                    <td className="px-3 py-2 text-slate-700">{l.note}</td>
+                    <td className="px-3 py-2 text-foreground-2">{l.note}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
           {data?.hasMore && (
-            <div className="border-t border-slate-100 p-3 text-center">
+            <div className="border-t border-border p-3 text-center">
               <Button size="sm" loading={loading} onClick={() => setPages((p) => p + 1)}>{t('common.loadMore')}</Button>
             </div>
           )}

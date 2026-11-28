@@ -31,8 +31,9 @@ export function ChangePasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
-      <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+    <div className="flex min-h-screen items-center justify-center px-4 py-10">
+      <div className="auth-backdrop" aria-hidden />
+      <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-3xl bg-surface/85 p-6 shadow-float ring-1 ring-border/60 backdrop-blur-xl">
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-semibold">{t('changePassword.title')}</h1>
           <LanguageSwitcher />

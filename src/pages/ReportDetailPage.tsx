@@ -99,15 +99,15 @@ export function ReportDetailPage() {
   };
 
   const PartyCard = ({ p, role }: { p: Party; role: string }) => (
-    <div className="space-y-2 rounded-lg p-3 ring-1 ring-slate-200">
+    <div className="space-y-2 rounded-lg p-3 ring-1 ring-border">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500">{role} · {roleOf(p.profile.id)}</span>
+        <span className="text-xs font-medium text-muted">{role} · {roleOf(p.profile.id)}</span>
         <UserStatusBadge status={p.profile.status} />
       </div>
       <Link to={`/users/${p.profile.id}`} className="flex items-center gap-1.5 font-semibold hover:underline">
         {p.profile.full_name} <VerifiedMark status={p.profile.status} />
       </Link>
-      <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
+      <div className="flex flex-wrap items-center gap-3 text-sm text-foreground-2">
         <Stars avg={p.profile.rating_avg} count={p.profile.rating_count} />
         <span><span className="ltr-nums">{fmtNumber(p.profile.completed_trades, 0)}</span> {t('profile.trades')}</span>
       </div>
@@ -125,14 +125,14 @@ export function ReportDetailPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card title={t('reports.description')}>
-            <p className="whitespace-pre-wrap text-sm text-slate-800">{report.description}</p>
-            <p className="ltr-nums mt-2 text-xs text-slate-500">{fmtDateTime(report.created_at, lang)}</p>
+            <p className="whitespace-pre-wrap text-sm text-foreground">{report.description}</p>
+            <p className="ltr-nums mt-2 text-xs text-muted">{fmtDateTime(report.created_at, lang)}</p>
           </Card>
 
           <Card title={t('reports.chat')}>
             {!chat ? (
               <div className="space-y-3 text-center">
-                <p className="text-sm text-slate-500">{t('reports.showChatHint')}</p>
+                <p className="text-sm text-muted">{t('reports.showChatHint')}</p>
                 <Button variant="primary" loading={openChat.busy} onClick={loadChat}>{t('reports.showChat')}</Button>
                 <ErrorBox error={openChat.error} />
               </div>
@@ -151,12 +151,12 @@ export function ReportDetailPage() {
 
           {previous.length > 0 && (
             <Card title={t('reports.previousReports')}>
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-border">
                 {previous.map((p) => (
                   <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                    <Link to={`/reports/${p.id}`} className="min-w-0 flex-1 truncate text-slate-800 hover:underline">{p.description}</Link>
+                    <Link to={`/reports/${p.id}`} className="min-w-0 flex-1 truncate text-foreground hover:underline">{p.description}</Link>
                     <ReportStatusBadge status={p.status} />
-                    <span className="ltr-nums text-slate-500">{fmtDateTime(p.created_at, lang)}</span>
+                    <span className="ltr-nums text-muted">{fmtDateTime(p.created_at, lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -177,16 +177,16 @@ export function ReportDetailPage() {
               <InfoRow label={t('reports.amounts')}>
                 <div className="flex flex-col items-end gap-1">
                   <Amount value={trade.amount} currency={currency} />
-                  <span aria-hidden className="text-slate-400">⇅</span>
+                  <span aria-hidden className="text-muted">⇅</span>
                   <Amount value={trade.counter_amount} currency={otherCurrency(currency)} />
                 </div>
               </InfoRow>
               <InfoRow label={t('reports.rate')}>{t('reports.rateValue', { rate: fmtNumber(trade.rate, 4) })}</InfoRow>
               <InfoRow label={`${t('reports.owner')}: ${owner.profile.full_name}`}>
-                {trade.owner_confirmed_at ? <span className="text-emerald-700">✔ {t('reports.confirmed')} · <span className="ltr-nums">{fmtDateTime(trade.owner_confirmed_at, lang)}</span></span> : <span className="text-slate-500">⏳ {t('reports.notConfirmed')}</span>}
+                {trade.owner_confirmed_at ? <span className="text-success">✔ {t('reports.confirmed')} · <span className="ltr-nums">{fmtDateTime(trade.owner_confirmed_at, lang)}</span></span> : <span className="text-muted">⏳ {t('reports.notConfirmed')}</span>}
               </InfoRow>
               <InfoRow label={`${t('reports.taker')}: ${taker.profile.full_name}`}>
-                {trade.taker_confirmed_at ? <span className="text-emerald-700">✔ {t('reports.confirmed')} · <span className="ltr-nums">{fmtDateTime(trade.taker_confirmed_at, lang)}</span></span> : <span className="text-slate-500">⏳ {t('reports.notConfirmed')}</span>}
+                {trade.taker_confirmed_at ? <span className="text-success">✔ {t('reports.confirmed')} · <span className="ltr-nums">{fmtDateTime(trade.taker_confirmed_at, lang)}</span></span> : <span className="text-muted">⏳ {t('reports.notConfirmed')}</span>}
               </InfoRow>
               <InfoRow label={t('reports.startedAt')}><span className="ltr-nums">{fmtDateTime(trade.started_at, lang)}</span></InfoRow>
               <InfoRow label={t('reports.expiresAt')}><span className="ltr-nums">{fmtDateTime(trade.expires_at, lang)}</span></InfoRow>

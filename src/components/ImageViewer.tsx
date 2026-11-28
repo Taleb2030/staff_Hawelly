@@ -54,7 +54,7 @@ export function ImageGrid({ urls }: { urls: string[] }) {
     <>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {urls.map((url, i) => (
-          <button key={url} onClick={() => setOpen(url)} className="group relative overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200">
+          <button key={url} onClick={() => setOpen(url)} className="group relative overflow-hidden rounded-lg bg-surface-2 ring-1 ring-border">
             <img src={url} alt={t('viewer.photo', { n: i + 1 })} className="h-64 w-full object-contain transition-transform group-hover:scale-[1.02]" />
             <span className="absolute start-2 top-2 rounded bg-slate-900/70 px-2 py-0.5 text-xs text-white">{t('viewer.photo', { n: i + 1 })}</span>
           </button>

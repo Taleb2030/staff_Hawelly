@@ -2,7 +2,7 @@
 // طلب الحساب المرتبط بالعضو لا يظهر له إطلاقاً (RLS).
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Badge, Card, Empty, ErrorBox, Loading, PageHeader, Phone, Tabs } from '../components/ui';
+import { AnimatedList, Badge, Card, Empty, ErrorBox, Loading, PageHeader, Phone, Tabs } from '../components/ui';
 import { useAsync } from '../hooks/useAsync';
 import { useRealtimeReload } from '../hooks/useRealtimeReload';
 import { must } from '../lib/api';
@@ -57,27 +57,27 @@ export function VerificationsPage() {
       ) : data && data.rows.length === 0 ? (
         <Card><Empty>{t('verifications.empty')}</Empty></Card>
       ) : (
-        <ul className="space-y-2">
+        <AnimatedList key={tab} className="space-y-2">
           {data?.rows.map((r) => (
             <li key={r.id}>
-              <Link to={`/verifications/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 transition hover:ring-brand-600">
+              <Link to={`/verifications/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 shadow-sm ring-1 ring-border transition hover:ring-primary">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-slate-900">{r.profile?.full_name}</span>
-                    <span className="ltr-nums text-sm text-slate-500">@{r.profile?.username}</span>
+                    <span className="font-semibold text-foreground">{r.profile?.full_name}</span>
+                    <span className="ltr-nums text-sm text-muted">@{r.profile?.username}</span>
                     {data.bannedSet.has(r.whatsapp) && <Badge tone="red">⚠ {t('verifications.bannedNumber')}</Badge>}
                   </div>
-                  <div className="mt-0.5 text-sm text-slate-500"><Phone value={r.whatsapp} /></div>
-                  {tab === 'rejected' && r.reject_reason && <div className="mt-1 text-sm text-red-700">{r.reject_reason}</div>}
+                  <div className="mt-0.5 text-sm text-muted"><Phone value={r.whatsapp} /></div>
+                  {tab === 'rejected' && r.reject_reason && <div className="mt-1 text-sm text-danger">{r.reject_reason}</div>}
                 </div>
-                <div className="text-end text-sm text-slate-500">
+                <div className="text-end text-sm text-muted">
                   <div>{t('verifications.submittedAt')}: <span className="ltr-nums">{fmtDateTime(r.created_at, i18n.language)}</span></div>
                   {r.reviewed_at && <div>{t('verifications.reviewedAt')}: <span className="ltr-nums">{fmtDateTime(r.reviewed_at, i18n.language)}</span></div>}
                 </div>
               </Link>
             </li>
           ))}
-        </ul>
+        </AnimatedList>
       )}
     </>
   );
