@@ -172,6 +172,11 @@ await expectOk('image message', () => as(bob, `insert into messages (trade_id, s
 await expectOk('mark_messages_read', () => as(alice, `select mark_messages_read($1) n`, [t1]), (r) => r[0].n === 2);
 await expectOk('read_at set', () => q(`select count(*)::int n from messages where trade_id=$1 and sender_id=$2 and read_at is not null`, [t1, bob]), (r) => r[0].n === 2);
 
+await expectOk('my_conversations: last message + unread', () => as(bob, `select last_type, unread from my_conversations() where trade_id=$1`, [t1]), (r) => r[0]?.last_type === 'image' && r[0]?.unread === 1);
+await expectOk('my_conversations hides other people\'s trades', () => as(carol, `select * from my_conversations() where trade_id=$1`, [t1]), (r) => r.length === 0);
+await expectErr('anon cannot call my_conversations', /permission denied/, () => as(null, `select * from my_conversations()`, [], 'anon'));
+await expectOk('profiles published to realtime', () => q(`select 1 from pg_publication_tables where pubname='supabase_realtime' and tablename='profiles'`), (r) => r.length === 1);
+
 console.log('\n── realtime private channel');
 await expectOk('party can broadcast', () => as(bob, `insert into realtime.messages (topic, extension) values ($1,'broadcast')`, [`trade:${t1}`], 'authenticated', `trade:${t1}`));
 await expectErr('outsider cannot broadcast', /row-level security/, () => as(carol, `insert into realtime.messages (topic, extension) values ($1,'broadcast')`, [`trade:${t1}`], 'authenticated', `trade:${t1}`));
