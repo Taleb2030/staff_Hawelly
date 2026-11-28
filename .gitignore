@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+supabase/.temp/
+supabase/.branches/
+supabase/tests/node_modules/
+.supabase-token

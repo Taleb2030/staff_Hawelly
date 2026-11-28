@@ -1,0 +1,31 @@
+# حوّلي: إعدادات Supabase CLI (الباقي بالقيم الافتراضية)
+project_id = "hawwili"
+
+[auth]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+# البريد داخلي ومصنوع (A2)، فلا تأكيد للبريد
+enable_confirmations = false
+
+# كل الدوال تتحقق من المستدعي بنفسها:
+# - دوال اللجنة: JWT المستخدم + صفه في staff
+# - send-push: مفتاح service_role (من Vault عبر pg_net)
+[functions.send-push]
+verify_jwt = false
+
+[functions.staff-create-member]
+verify_jwt = false
+
+[functions.staff-set-member-active]
+verify_jwt = false
+
+[functions.staff-delete-member]
+verify_jwt = false
+
+[functions.staff-reset-user-password]
+verify_jwt = false
+
+[functions.staff-reset-member-password]
+verify_jwt = false
