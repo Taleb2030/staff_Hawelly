@@ -34,12 +34,12 @@ export function Layout() {
   return (
     <div className="min-h-screen bg-background lg:flex">
       <aside className="border-b border-border bg-surface lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-e lg:border-b-0">
-        <div className="hero-gradient flex items-center justify-between gap-2 px-4 py-4 text-white lg:m-3 lg:rounded-2xl">
+        <div className="hero-gradient flex items-center justify-between gap-2 px-4 py-4 lg:m-3 lg:rounded-2xl">
           <div className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-9 rounded-xl ring-2 ring-white/30" />
+            <img src="/favicon.svg" alt="" className="size-9 rounded-xl ring-2 ring-hero-ring" />
             <div className="leading-tight">
               <div className="text-lg font-bold">{t('app.name')}</div>
-              <div className="text-xs text-white/90">{t('app.committee')}</div>
+              <div className="text-xs text-hero-fg-2">{t('app.committee')}</div>
             </div>
           </div>
           <LanguageSwitcher className="lg:hidden" />

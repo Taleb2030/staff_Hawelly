@@ -48,17 +48,24 @@
   --color-chat-theirs: var(--chat-theirs);
   --color-chat-bar: var(--chat-bar);
   --color-chat-meta: var(--chat-meta);
+
+  --color-hero-fg: var(--hero-fg);
+  --color-hero-fg-2: var(--hero-fg-2);
+  --color-hero-tile: var(--hero-tile);
+  --color-hero-tile-active: var(--hero-tile-active);
+  --color-hero-ring: var(--hero-ring);
+  --color-hero-ring-active: var(--hero-ring-active);
 }
 
 :root {
   color-scheme: light;
-  --background: #f3f7f6;
+  --background: #f7faf9;
   --surface: #ffffff;
-  --surface-2: #eaf1ef;
+  --surface-2: #edf5f3;
   --foreground: #0f2421;
   --foreground-2: #3b4f4c;
   --muted: #566865;
-  --border: #d6e2df;
+  --border: #dbe7e4;
 
   --primary: #0f766e;
   --primary-hover: #0b5f58;
@@ -80,32 +87,39 @@
   --verified: #02679f;
   --info-soft: #e4f1f9;
 
-  --chat-bg: #ebe6dd;
-  --chat-mine: #d6f3e5;
+  --chat-bg: #f4f1eb;
+  --chat-mine: #dff8ec;
   --chat-theirs: #ffffff;
-  --chat-bar: #f2f4f3;
+  --chat-bar: #ffffff;
   --chat-meta: #4a5d5a;
 
-  --hero-from: #0a4f49;
-  --hero-to: #06302c;
+  /* البطاقة الرئيسية في الوضع الفاتح: نعناعي إلى كريمي، بنص داكن */
+  --hero-from: #ddf3ee;
+  --hero-to: #fbf0d6;
+  --hero-fg: #0f2421;
+  --hero-fg-2: #34504c;
+  --hero-tile: rgb(255 255 255 / 0.6);
+  --hero-tile-active: #ffffff;
+  --hero-ring: rgb(15 118 110 / 0.14);
+  --hero-ring-active: #0f766e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --background: #0a1413;
-    --surface: #111f1d;
-    --surface-2: #182927;
-    --foreground: #e4eeec;
-    --foreground-2: #b9c9c6;
-    --muted: #8ea29f;
-    --border: #24403b;
+    --background: #0f1d1c;
+    --surface: #162826;
+    --surface-2: #1e3532;
+    --foreground: #e6f0ee;
+    --foreground-2: #c3d3d0;
+    --muted: #9db1ae;
+    --border: #2c4b46;
 
     --primary: #0f7068;
     --primary-hover: #0c5e57;
     --primary-foreground: #ffffff;
     --primary-soft: #12302c;
-    --link: #4fd1c0;
+    --link: #5fdac9;
 
     --accent: #e3b453;
     --accent-soft: #2e2512;
@@ -121,14 +135,20 @@
     --verified: #38bdf8;
     --info-soft: #0d2533;
 
-    --chat-bg: #0c1716;
-    --chat-mine: #124a43;
-    --chat-theirs: #182927;
-    --chat-bar: #111f1d;
-    --chat-meta: #b3c6c2;
+    --chat-bg: #122322;
+    --chat-mine: #17564e;
+    --chat-theirs: #1e3532;
+    --chat-bar: #162826;
+    --chat-meta: #bccfcb;
 
-    --hero-from: #083f3a;
-    --hero-to: #041f1d;
+    --hero-from: #0c524c;
+    --hero-to: #072e2b;
+    --hero-fg: #ffffff;
+    --hero-fg-2: rgb(255 255 255 / 0.9);
+    --hero-tile: rgb(255 255 255 / 0.08);
+    --hero-tile-active: rgb(255 255 255 / 0.15);
+    --hero-ring: rgb(255 255 255 / 0.15);
+    --hero-ring-active: rgb(255 255 255 / 0.7);
   }
 }
 
@@ -162,7 +182,9 @@ body {
 }
 
 /* بطاقة البطل: تدرّج اللون الأساسي مع لمعة ذهبية خفيفة */
+/* بطاقة البطل: تدرّج مع لمعة ذهبية خفيفة. لون النص من --hero-fg */
 .hero-gradient {
+  color: var(--hero-fg);
   background:
     radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 50%),
     linear-gradient(135deg, var(--hero-from), var(--hero-to));

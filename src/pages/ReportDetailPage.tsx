@@ -125,7 +125,7 @@ export function ReportDetailPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card title={t('reports.description')}>
-            <p className="whitespace-pre-wrap text-sm text-foreground">{report.description}</p>
+            <p dir="auto" className="whitespace-pre-wrap text-start text-sm text-foreground">{report.description}</p>
             <p className="ltr-nums mt-2 text-xs text-muted">{fmtDateTime(report.created_at, lang)}</p>
           </Card>
 

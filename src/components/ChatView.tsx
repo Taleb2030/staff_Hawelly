@@ -72,11 +72,11 @@ export function ChatView({ messages, mediaUrls, ownerId, names }: Props) {
                 {replied && (
                   <a href={`#msg-${replied.id}`} className="mb-1 block rounded-md border-s-4 border-primary bg-foreground/5 px-2 py-1 text-xs text-foreground-2">
                     <span className="font-medium">{t('chat.replyTo')} {names[replied.sender_id ?? ''] ?? ''}</span>
-                    <span className="block truncate">{preview(replied)}</span>
+                    <span dir="auto" className="block truncate text-start">{preview(replied)}</span>
                   </a>
                 )}
 
-                {m.type === 'text' && <p className="whitespace-pre-wrap break-words text-sm text-foreground">{m.body}</p>}
+                {m.type === 'text' && <p dir="auto" className="whitespace-pre-wrap break-words text-start text-sm text-foreground">{m.body}</p>}
 
                 {m.type === 'image' && m.media_path && (
                   mediaUrls[m.media_path] ? (
