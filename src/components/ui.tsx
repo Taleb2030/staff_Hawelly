@@ -6,6 +6,7 @@ import { AppError } from '../lib/api';
 import { useSheetIn, useStaggerIn } from '../lib/motion';
 import { fmtNumber, toNewUm, whatsappLink } from '../lib/format';
 import type { Currency, ReportStatus, TradeStatus, UserStatus, VerifStatus } from '../lib/types';
+import { textDir } from '../lib/textDir';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -58,13 +59,14 @@ export function Field({ label, hint, error, children }: { label: ReactNode; hint
 
 const inputBase = 'block min-h-11 w-full rounded-xl border-0 bg-surface px-3.5 py-2.5 text-base text-foreground ring-1 ring-inset ring-border transition-shadow placeholder:text-muted focus:ring-2 focus:ring-primary focus:outline-none disabled:bg-surface-2 sm:text-sm';
 
-// dir="auto": اتجاه الكتابة حسب أول حرف (العربية من اليمين، الفرنسية والإنجليزية من اليسار)
-export function Input({ className, dir = 'auto', ...rest }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input dir={dir} className={cx(inputBase, className)} {...rest} />;
+// اتجاه الكتابة حسب أول حرف يُكتب: العربية من اليمين، الفرنسية والإنجليزية والروسية من اليسار.
+// الحقل الفارغ يتبع اتجاه الواجهة. dir صريح (مثل ltr لاسم المستخدم والأرقام) يبقى كما هو.
+export function Input({ className, dir, value, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
+  return <input dir={dir ?? textDir(typeof value === 'string' ? value : undefined)} value={value} className={cx(inputBase, className)} {...rest} />;
 }
 
-export function TextArea({ className, dir = 'auto', ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea dir={dir} className={cx(inputBase, 'min-h-24', className)} {...rest} />;
+export function TextArea({ className, dir, value, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea dir={dir ?? textDir(typeof value === 'string' ? value : undefined)} value={value} className={cx(inputBase, 'min-h-24', className)} {...rest} />;
 }
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {

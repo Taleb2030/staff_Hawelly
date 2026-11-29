@@ -15,6 +15,7 @@ import { must, rpc, signedUrls } from '../lib/api';
 import { fmtDateTime, fmtNumber, otherCurrency } from '../lib/format';
 import { supabase } from '../lib/supabase';
 import type { Currency, Message, Profile, Report, Trade } from '../lib/types';
+import { textDir } from '../lib/textDir';
 
 type Party = { profile: Profile; whatsapp: string | null };
 
@@ -125,7 +126,7 @@ export function ReportDetailPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card title={t('reports.description')}>
-            <p dir="auto" className="whitespace-pre-wrap text-start text-sm text-foreground">{report.description}</p>
+            <p dir={textDir(report.description)} className="whitespace-pre-wrap text-start text-sm text-foreground">{report.description}</p>
             <p className="ltr-nums mt-2 text-xs text-muted">{fmtDateTime(report.created_at, lang)}</p>
           </Card>
 

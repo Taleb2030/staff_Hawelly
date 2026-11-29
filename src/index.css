@@ -59,13 +59,13 @@
 
 :root {
   color-scheme: light;
-  --background: #f7faf9;
+  --background: #f1f5f4;
   --surface: #ffffff;
-  --surface-2: #edf5f3;
+  --surface-2: #e7efed;
   --foreground: #0f2421;
   --foreground-2: #3b4f4c;
   --muted: #566865;
-  --border: #dbe7e4;
+  --border: #d8e4e1;
 
   --primary: #0f766e;
   --primary-hover: #0b5f58;
@@ -87,19 +87,19 @@
   --verified: #02679f;
   --info-soft: #e4f1f9;
 
-  --chat-bg: #f4f1eb;
-  --chat-mine: #dff8ec;
+  --chat-bg: #ece7df;
+  --chat-mine: #d8f3e6;
   --chat-theirs: #ffffff;
-  --chat-bar: #ffffff;
+  --chat-bar: #f5f7f6;
   --chat-meta: #4a5d5a;
 
   /* البطاقة الرئيسية في الوضع الفاتح: نعناعي إلى كريمي، بنص داكن */
-  --hero-from: #ddf3ee;
-  --hero-to: #fbf0d6;
+  --hero-from: #bfe3db;
+  --hero-to: #ecdcb3;
   --hero-fg: #0f2421;
-  --hero-fg-2: #34504c;
-  --hero-tile: rgb(255 255 255 / 0.6);
-  --hero-tile-active: #ffffff;
+  --hero-fg-2: #2e4844;
+  --hero-tile: rgb(255 255 255 / 0.45);
+  --hero-tile-active: rgb(255 255 255 / 0.85);
   --hero-ring: rgb(15 118 110 / 0.14);
   --hero-ring-active: #0f766e;
 }
@@ -107,13 +107,13 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --background: #0f1d1c;
-    --surface: #162826;
-    --surface-2: #1e3532;
+    --background: #0d1918;
+    --surface: #142422;
+    --surface-2: #1b302d;
     --foreground: #e6f0ee;
     --foreground-2: #c3d3d0;
     --muted: #9db1ae;
-    --border: #2c4b46;
+    --border: #284541;
 
     --primary: #0f7068;
     --primary-hover: #0c5e57;
@@ -135,10 +135,10 @@
     --verified: #38bdf8;
     --info-soft: #0d2533;
 
-    --chat-bg: #122322;
-    --chat-mine: #17564e;
-    --chat-theirs: #1e3532;
-    --chat-bar: #162826;
+    --chat-bg: #0f1e1d;
+    --chat-mine: #155049;
+    --chat-theirs: #1b302d;
+    --chat-bar: #142422;
     --chat-meta: #bccfcb;
 
     --hero-from: #0c524c;

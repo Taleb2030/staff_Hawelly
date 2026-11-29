@@ -6,6 +6,7 @@ import { fmtDate, fmtTime } from '../lib/format';
 import type { Message } from '../lib/types';
 import { ImageViewer } from './ImageViewer';
 import { cx, Empty } from './ui';
+import { textDir } from '../lib/textDir';
 
 type Props = {
   messages: Message[];
@@ -72,11 +73,11 @@ export function ChatView({ messages, mediaUrls, ownerId, names }: Props) {
                 {replied && (
                   <a href={`#msg-${replied.id}`} className="mb-1 block rounded-md border-s-4 border-primary bg-foreground/5 px-2 py-1 text-xs text-foreground-2">
                     <span className="font-medium">{t('chat.replyTo')} {names[replied.sender_id ?? ''] ?? ''}</span>
-                    <span dir="auto" className="block truncate text-start">{preview(replied)}</span>
+                    <span dir={textDir(replied.body)} className="block truncate text-start">{preview(replied)}</span>
                   </a>
                 )}
 
-                {m.type === 'text' && <p dir="auto" className="whitespace-pre-wrap break-words text-start text-sm text-foreground">{m.body}</p>}
+                {m.type === 'text' && <p dir={textDir(m.body)} className="whitespace-pre-wrap break-words text-start text-sm text-foreground">{m.body}</p>}
 
                 {m.type === 'image' && m.media_path && (
                   mediaUrls[m.media_path] ? (
