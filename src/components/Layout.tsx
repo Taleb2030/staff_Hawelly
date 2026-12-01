@@ -63,7 +63,7 @@ export function Layout() {
             <Badge tone={isSupervisor ? 'teal' : 'slate'}>{t(`roles.${staff.role}`)}</Badge>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <LanguageSwitcher />
+            <LanguageSwitcher up />
             <Button size="sm" variant="ghost" onClick={signOut}>{t('nav.signOut')}</Button>
           </div>
         </div>

@@ -53,7 +53,7 @@ export function LoginPage() {
         </form>
 
         <div className="mt-4 flex justify-center">
-          <LanguageSwitcher />
+          <LanguageSwitcher up />
         </div>
       </div>
     </div>
