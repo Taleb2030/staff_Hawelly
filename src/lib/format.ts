@@ -37,3 +37,19 @@ export const otherCurrency = (c: Currency): Currency => (c === 'RUB' ? 'UM' : 'R
 export const whatsappLink = (phone: string) => `https://wa.me/${phone.replace(/[^0-9]/g, '')}`;
 
 export const shortId = (id: string | null | undefined) => (id ? id.slice(0, 8) : '—');
+
+/** "منذ 5 دقائق" بلغة المستخدم */
+export function fmtAgo(iso: string, lang: string): string {
+  const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat(localeFor(lang), { numeric: 'auto' });
+  const abs = Math.abs(diff);
+  if (abs < 60) return rtf.format(Math.round(diff), 'second');
+  if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+  if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
+  return rtf.format(Math.round(diff / 86400), 'day');
+}
+
+/** اختصار الأرقام الكبيرة: 12,400 ← 12.4K */
+export function fmtCompact(n: number, lang: string): string {
+  return new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+}

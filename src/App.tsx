@@ -10,6 +10,7 @@ import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { LoginPage } from './pages/LoginPage';
 import { LogsPage } from './pages/LogsPage';
 import { MembersPage } from './pages/MembersPage';
+import { OverviewPage } from './pages/OverviewPage';
 import { ReportDetailPage } from './pages/ReportDetailPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { UserDetailPage } from './pages/UserDetailPage';
@@ -38,7 +39,7 @@ function Gate() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Navigate to="/verifications" replace />} />
+        <Route index element={<OverviewPage />} />
         <Route path="verifications" element={<VerificationsPage />} />
         <Route path="verifications/:id" element={<VerificationDetailPage />} />
         <Route path="reports" element={<ReportsPage />} />
@@ -49,7 +50,7 @@ function Gate() {
         <Route path="logs/mine" element={<LogsPage key="mine" scope="mine" />} />
         <Route path="logs/all" element={<SupervisorOnly><LogsPage key="all" scope="all" /></SupervisorOnly>} />
         <Route path="members" element={<SupervisorOnly><MembersPage /></SupervisorOnly>} />
-        <Route path="*" element={<Navigate to="/verifications" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   );

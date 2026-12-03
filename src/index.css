@@ -55,6 +55,9 @@
   --color-hero-tile-active: var(--hero-tile-active);
   --color-hero-ring: var(--hero-ring);
   --color-hero-ring-active: var(--hero-ring-active);
+
+  /* لون الرسوم البيانية (فُحص بمدقق dataviz: الإشباع، الإضاءة، التباين) */
+  --color-chart-1: var(--chart-1);
 }
 
 :root {
@@ -102,6 +105,8 @@
   --hero-tile-active: rgb(255 255 255 / 0.85);
   --hero-ring: rgb(15 118 110 / 0.14);
   --hero-ring-active: #0f766e;
+
+  --chart-1: #0d9488;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -149,6 +154,8 @@
     --hero-tile-active: rgb(255 255 255 / 0.15);
     --hero-ring: rgb(255 255 255 / 0.15);
     --hero-ring-active: rgb(255 255 255 / 0.7);
+
+    --chart-1: #26b5a4;
   }
 }
 

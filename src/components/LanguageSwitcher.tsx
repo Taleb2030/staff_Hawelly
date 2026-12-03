@@ -6,7 +6,8 @@ import { cx } from './ui';
 
 const SHORT: Record<string, string> = { ar: 'ع', en: 'EN', fr: 'FR' };
 
-export function LanguageSwitcher({ className, up }: { className?: string; up?: boolean }) {
+/** up: تفتح القائمة للأعلى. align: من أي طرف تمتد القائمة. compact: الكرة الأرضية والرمز فقط (للشريط الضيق) */
+export function LanguageSwitcher({ className, up, align = 'end', compact }: { className?: string; up?: boolean; align?: 'start' | 'end'; compact?: boolean }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -33,14 +34,14 @@ export function LanguageSwitcher({ className, up }: { className?: string; up?: b
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t('common.language')}
-        className="flex h-10 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-sm font-semibold text-foreground-2 ring-1 ring-border/60 transition-colors hover:text-foreground"
+        className={cx('flex h-10 items-center gap-1.5 rounded-full bg-surface-2 text-sm font-semibold text-foreground-2 ring-1 ring-border/60 transition-colors hover:text-foreground', compact ? 'px-2.5' : 'px-3')}
       >
         <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
         </svg>
         <span>{SHORT[current]}</span>
-        <svg viewBox="0 0 24 24" className={cx('size-3.5 transition-transform', open && 'rotate-180')} fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 24 24" className={cx('size-3.5 transition-transform', open && 'rotate-180', compact && 'hidden')} fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d={up ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
         </svg>
       </button>
@@ -49,7 +50,8 @@ export function LanguageSwitcher({ className, up }: { className?: string; up?: b
         <div
           role="menu"
           className={cx(
-            'absolute end-0 z-40 min-w-36 overflow-hidden rounded-2xl bg-surface p-1 shadow-float ring-1 ring-border/70',
+            'absolute z-40 min-w-36 overflow-hidden rounded-2xl bg-surface p-1 shadow-float ring-1 ring-border/70',
+            align === 'start' ? 'start-0' : 'end-0',
             up ? 'bottom-full mb-2' : 'top-full mt-2',
           )}
         >

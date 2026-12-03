@@ -7,6 +7,7 @@ import { Button, Card, Empty, ErrorBox, Field, Input, Loading, Notice, PageHeade
 import { useAsync } from '../hooks/useAsync';
 import { loadProfileNames, useStaffNames } from '../hooks/useNames';
 import { must } from '../lib/api';
+import { textDir } from '../lib/textDir';
 import { fmtDateTime, shortId } from '../lib/format';
 import { supabase } from '../lib/supabase';
 import { STAFF_ACTIONS, type StaffAction, type StaffLog } from '../lib/types';
@@ -122,8 +123,29 @@ export function LogsPage({ scope }: { scope: 'mine' | 'all' }) {
       ) : data && data.logs.length === 0 ? (
         <Card><Empty>{t('logs.empty')}</Empty></Card>
       ) : (
-        <div className="overflow-x-auto rounded-xl bg-surface shadow-sm ring-1 ring-border">
-          <table className="w-full min-w-[640px] text-sm">
+        <div className="overflow-hidden rounded-[1.5rem] bg-surface shadow-card ring-1 ring-border/70">
+          {/* الهاتف: بطاقات بدل الجدول (بدون تمرير أفقي) */}
+          <ul className="divide-y divide-border/70 md:hidden">
+            {data?.logs.map((l) => {
+              const link = targetLink(l) ?? (l.target_user_id ? `/users/${l.target_user_id}` : null);
+              const label = targetLabel(l, data.names);
+              return (
+                <li key={l.id} className="space-y-1 px-4 py-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="font-semibold text-foreground">{t(`logs.actions.${l.action}`)}</span>
+                    <span className="ltr-nums shrink-0 text-xs text-muted">{fmtDateTime(l.created_at, lang)}</span>
+                  </div>
+                  <div className="text-sm">
+                    {link ? <Link to={link} className="text-link hover:underline">{label}</Link> : <span className="text-foreground-2">{label}</span>}
+                    {scope === 'all' && <span className="text-muted"> · {staffNames[l.staff_id]?.full_name ?? shortId(l.staff_id)}</span>}
+                  </div>
+                  {l.note && <p dir={textDir(l.note)} className="text-start text-sm text-foreground-2">{l.note}</p>}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
+          <table className="w-full text-sm">
             <thead className="bg-surface-2 text-foreground-2">
               <tr>
                 <th className="px-3 py-2 text-start font-medium">{t('logs.time')}</th>
@@ -153,6 +175,7 @@ export function LogsPage({ scope }: { scope: 'mine' | 'all' }) {
               })}
             </tbody>
           </table>
+          </div>
           {data?.hasMore && (
             <div className="border-t border-border p-3 text-center">
               <Button size="sm" loading={loading} onClick={() => setPages((p) => p + 1)}>{t('common.loadMore')}</Button>

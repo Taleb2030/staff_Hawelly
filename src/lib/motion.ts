@@ -42,9 +42,9 @@ export function useFadeUp(ref: RefObject<HTMLElement | null>, deps: unknown[] = 
 }
 
 /** رقم يعدّ تصاعدياً حتى القيمة (للأسعار في بطاقة الرئيسية) */
-export function useCountUp(value: number | null, duration = 0.8): number | null {
-  const [shown, setShown] = useState(value);
-  const current = useRef(value ?? 0);
+export function useCountUp(value: number | null, duration = 0.8, from?: number): number | null {
+  const [shown, setShown] = useState(from ?? value);
+  const current = useRef(from ?? value ?? 0);
   useLayoutEffect(() => {
     if (value == null) { setShown(null); return; }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,7 +57,7 @@ export function useCountUp(value: number | null, duration = 0.8): number | null 
       onUpdate: () => setShown(Math.round(obj.v * 100) / 100),
       onComplete: () => { current.current = value; setShown(value); },
     });
-    return () => { tween.kill(); };
+    return () => { current.current = obj.v; tween.kill(); };
   }, [value, duration]);
   return shown;
 }
@@ -76,4 +76,35 @@ export function useSheetIn(panel: RefObject<HTMLElement | null>, backdrop: RefOb
     });
     return () => mm.revert();
   }, [open, panel, backdrop]);
+}
+
+/**
+ * إمالة ثلاثية الأبعاد خفيفة تتبع المؤشر (كمبيوتر فقط، ومتوقفة عند "تقليل الحركة").
+ * gsap.quickTo يعيد استخدام نفس الحركة بدل إنشاء واحدة مع كل حركة للفأرة.
+ */
+export function useTilt(ref: RefObject<HTMLElement | null>, max = 6) {
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add(`(hover: hover) and (pointer: fine) and ${MOTION_OK}`, () => {
+      const rx = gsap.quickTo(el, 'rotationX', { duration: 0.4, ease: 'power3.out' });
+      const ry = gsap.quickTo(el, 'rotationY', { duration: 0.4, ease: 'power3.out' });
+      const move = (e: PointerEvent) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        rx(-py * max);
+        ry(px * max);
+      };
+      const leave = () => { rx(0); ry(0); };
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerleave', leave);
+      return () => {
+        el.removeEventListener('pointermove', move);
+        el.removeEventListener('pointerleave', leave);
+      };
+    });
+    return () => mm.revert();
+  }, [ref, max]);
 }
