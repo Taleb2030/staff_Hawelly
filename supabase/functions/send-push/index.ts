@@ -1,9 +1,10 @@
-// يرسل Web Push. تستدعيه دوال قاعدة البيانات فقط (private.notify عبر pg_net).
+// يرسل Web Push (المتصفح) و Expo Push (تطبيق الهاتف). تستدعيه دوال قاعدة البيانات فقط (private.notify عبر pg_net).
 // Body: { event, recipients: uuid[], data }
 // - new_offer: المستلمون = كل الموثَّقين ما عدا صاحب العرض، ومن جعل notify_new_offers = true.
 // - يرد فوراً (202) ويكمل الإرسال في الخلفية على دفعات.
-// - يحذف الاشتراكات التي ترجع 404/410.
+// - يحذف الاشتراكات التي ترجع 404/410، ورموز التطبيق التي يرجع لها DeviceNotRegistered.
 // Secrets: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, PUSH_WEBHOOK_SECRET
+// Secret اختياري: EXPO_ACCESS_TOKEN (فقط إذا فُعّل "Enhanced push security" في حساب Expo)
 
 import webpush from 'npm:web-push@3.6.7';
 import { HttpError, json, readBody } from '../_shared/http.ts';
@@ -23,6 +24,11 @@ const SEND_CONCURRENCY = 50;  // إشعارات متزامنة
 
 type Recipient = { id: string; language: string };
 type Subscription = { id: string; user_id: string; endpoint: string; p256dh: string; auth: string };
+type ExpoToken = { id: string; user_id: string; token: string };
+type ExpoTicket = { status: 'ok' | 'error'; id?: string; message?: string; details?: { error?: string } };
+
+const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
+const EXPO_BATCH = 100; // الحد الأقصى لكل طلب في Expo
 
 function timingSafeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
@@ -40,6 +46,64 @@ function requireServiceCaller(req: Request) {
 
 async function sendToRecipients(event: PushEvent, recipients: Recipient[], data: PushData) {
   if (recipients.length === 0) return;
+  // المتصفح والتطبيق معاً؛ فشل أحدهما لا يوقف الآخر
+  const results = await Promise.allSettled([sendWeb(event, recipients, data), sendExpo(event, recipients, data)]);
+  for (const r of results) if (r.status === 'rejected') console.error('push channel failed', r.reason);
+}
+
+/** إشعارات تطبيق الهاتف عبر خدمة Expo (تصل إلى APNs و FCM) */
+async function sendExpo(event: PushEvent, recipients: Recipient[], data: PushData) {
+  const langById = new Map(recipients.map((r) => [r.id, r.language]));
+  const { data: rows, error } = await admin
+    .from('expo_push_tokens')
+    .select('id, user_id, token')
+    .in('user_id', recipients.map((r) => r.id));
+  if (error) throw error;
+  const tokens = (rows ?? []) as ExpoToken[];
+  if (tokens.length === 0) return;
+
+  const headers: Record<string, string> = { 'content-type': 'application/json', accept: 'application/json' };
+  const accessToken = Deno.env.get('EXPO_ACCESS_TOKEN');
+  if (accessToken) headers.authorization = `Bearer ${accessToken}`;
+
+  for (let i = 0; i < tokens.length; i += EXPO_BATCH) {
+    const batch = tokens.slice(i, i + EXPO_BATCH);
+    const messages = batch.map((t) => {
+      const msg = buildMessage(event, langById.get(t.user_id) ?? 'ar', data);
+      return {
+        to: t.token,
+        title: msg.title,
+        body: msg.body,
+        data: { url: msg.url, tag: msg.tag, event },
+        sound: 'default',
+        priority: event === 'new_offer' ? 'normal' : 'high',
+        ttl: event === 'new_offer' ? 3600 : 86400,
+        channelId: 'default',
+        threadId: msg.tag, // iOS: تجميع إشعارات نفس المحادثة
+      };
+    });
+    try {
+      const res = await fetch(EXPO_PUSH_URL, { method: 'POST', headers, body: JSON.stringify(messages) });
+      if (!res.ok) {
+        console.error('expo push http', res.status, (await res.text()).slice(0, 300));
+        continue;
+      }
+      const tickets = ((await res.json()) as { data?: ExpoTicket[] }).data ?? [];
+      // الجهاز حذف التطبيق أو ألغى الإشعارات: نحذف رمزه
+      const dead = tickets
+        .map((ticket, k) => (ticket.status === 'error' && ticket.details?.error === 'DeviceNotRegistered' ? batch[k]?.id : null))
+        .filter((id): id is string => !!id);
+      if (dead.length) await admin.from('expo_push_tokens').delete().in('id', dead);
+      const other = tickets.filter((ticket) => ticket.status === 'error' && ticket.details?.error !== 'DeviceNotRegistered');
+      if (other.length) console.error('expo push errors', JSON.stringify(other.slice(0, 5)));
+    } catch (e) {
+      console.error('expo push failed', (e as Error).message);
+    }
+  }
+}
+
+/** إشعارات المتصفح (Web Push) */
+async function sendWeb(event: PushEvent, recipients: Recipient[], data: PushData) {
   const langById = new Map(recipients.map((r) => [r.id, r.language]));
 
   const { data: subs, error } = await admin

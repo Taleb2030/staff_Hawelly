@@ -301,5 +301,21 @@ await expectOk('register push subscription', () => as(carol, `select register_pu
 await expectOk('re-register moves device to new account', () => as(dave, `select register_push_subscription('https://push.example/1','k','a','ua')`));
 await expectOk('device now belongs to dave', () => q(`select user_id from push_subscriptions`), (r) => r.length === 1 && r[0].user_id === dave);
 
+console.log('\n── app push tokens (Expo)');
+const tok = 'ExponentPushToken[abcDEF123_xyz-0987]';
+await expectOk('register expo token', () => as(carol, `select register_expo_push_token($1,'ios')`, [tok]));
+await expectOk('owner sees own token', () => as(carol, `select token from expo_push_tokens`), (r) => r.length === 1 && r[0].token === tok);
+await expectOk('other user sees no tokens', () => as(dave, `select token from expo_push_tokens`), (r) => r.length === 0);
+await expectErr('invalid token rejected', 'INVALID_SUBSCRIPTION', () => as(carol, `select register_expo_push_token('hello','ios')`));
+await expectErr('invalid platform rejected', 'INVALID_SUBSCRIPTION', () => as(carol, `select register_expo_push_token($1,'web')`, [tok]));
+await expectErr('anon cannot register', /permission denied/, () => as(null, `select register_expo_push_token($1,'ios')`, [tok], 'anon'));
+await expectErr('user cannot insert token directly', /permission denied/, () => as(carol, `insert into expo_push_tokens (user_id, token, platform) values ($1,'ExpoPushToken[zzzzzzzzzzzz]','ios')`, [carol]));
+await expectOk('same phone signs in as dave: token moves', () => as(dave, `select register_expo_push_token($1,'android')`, [tok]));
+await expectOk('token now belongs to dave only', () => q(`select user_id, platform from expo_push_tokens`), (r) => r.length === 1 && r[0].user_id === dave && r[0].platform === 'android');
+await expectOk('carol cannot unregister dave token', () => as(carol, `select unregister_expo_push_token($1)`, [tok]));
+await expectOk('token still there', () => q(`select count(*)::int n from expo_push_tokens`), (r) => r[0].n === 1);
+await expectOk('dave unregisters on sign-out', () => as(dave, `select unregister_expo_push_token($1)`, [tok]));
+await expectOk('token removed', () => q(`select count(*)::int n from expo_push_tokens`), (r) => r[0].n === 0);
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
