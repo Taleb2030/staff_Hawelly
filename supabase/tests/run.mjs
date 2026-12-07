@@ -301,6 +301,13 @@ await expectOk('register push subscription', () => as(carol, `select register_pu
 await expectOk('re-register moves device to new account', () => as(dave, `select register_push_subscription('https://push.example/1','k','a','ua')`));
 await expectOk('device now belongs to dave', () => q(`select user_id from push_subscriptions`), (r) => r.length === 1 && r[0].user_id === dave);
 
+console.log('\n── finished offers stay visible to trade parties');
+await q(`update offers set status='cancelled' where id=$1`, [offerB]);
+await expectOk('taker still reads the offer of her trade', () => as(alice, `select have_currency from offers where id=$1`, [offerB]), (r) => r.length === 1 && r[0].have_currency === 'UM');
+await expectOk('owner still reads own cancelled offer', () => as(bob, `select id from offers where id=$1`, [offerB]), (r) => r.length === 1);
+await expectOk('unrelated user cannot read it', () => as(dave, `select id from offers where id=$1`, [offerB]), (r) => r.length === 0);
+await expectOk('trades list embeds the offer for the taker', () => as(alice, `select o.have_currency from trades t join offers o on o.id=t.offer_id where t.id=$1`, [t2]), (r) => r.length === 1 && r[0].have_currency === 'UM');
+
 console.log('\n── app push tokens (Expo)');
 const tok = 'ExponentPushToken[abcDEF123_xyz-0987]';
 await expectOk('register expo token', () => as(carol, `select register_expo_push_token($1,'ios')`, [tok]));
