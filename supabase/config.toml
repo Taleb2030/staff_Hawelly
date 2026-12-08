@@ -29,3 +29,6 @@ verify_jwt = false
 
 [functions.staff-reset-member-password]
 verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false

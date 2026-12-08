@@ -324,5 +324,53 @@ await expectOk('token still there', () => q(`select count(*)::int n from expo_pu
 await expectOk('dave unregisters on sign-out', () => as(dave, `select unregister_expo_push_token($1)`, [tok]));
 await expectOk('token removed', () => q(`select count(*)::int n from expo_push_tokens`), (r) => r[0].n === 0);
 
+console.log('\n── delete my account (App Store 5.1.1(v))');
+const erin = await newUser('erin', 'Erin Leaving');
+await as(erin, `insert into storage.objects (bucket_id,name) values ('passports',$1)`, [`${erin}/e.jpg`]);
+const reqE = (await as(erin, `select submit_verification('+79005556677', array[$1]) id`, [`${erin}/e.jpg`]))[0].id;
+await as(sup, `select staff_approve_verification($1,'EE123456')`, [reqE]);
+const offerE = (await as(erin, `select create_offer('RUB',4.5,500,true,null) id`))[0].id;
+await as(erin, `select register_expo_push_token($1,'ios')`, ['ExponentPushToken[erinErinErin123]']);
+await expectErr('user cannot call service_delete_account', /permission denied/, () => as(erin, `select service_delete_account($1)`, [erin]));
+await expectErr('anon cannot call service_delete_account', /permission denied/, () => as(null, `select service_delete_account($1)`, [erin], 'anon'));
+const tE = (await as(bob, `select start_trade($1, 100) id`, [offerE]))[0].id;
+await expectErr('active trade blocks deletion', 'ACTIVE_TRADE', () => as(null, `select service_delete_account($1)`, [erin], 'service_role'));
+await expectOk('nothing changed after refused deletion', () => q(`select username, deleted_at from profiles where id=$1`, [erin]), (r) => r[0].username === 'erin' && r[0].deleted_at === null);
+await as(bob, `select cancel_trade($1)`, [tE]);
+await expectOk('deletion returns passport paths', () => as(null, `select service_delete_account($1) p`, [erin], 'service_role'), (r) => JSON.stringify(r[0].p) === JSON.stringify([`${erin}/e.jpg`]));
+await expectOk('profile anonymised', () => q(`select username, full_name, status, deleted_at, notify_new_offers from profiles where id=$1`, [erin]), (r) => /^deleted_[0-9a-f]{12}$/.test(r[0].username) && r[0].full_name.includes('Deleted') && r[0].status === 'unverified' && r[0].deleted_at !== null && r[0].notify_new_offers === false);
+await expectOk('open offer cancelled', () => q(`select status from offers where id=$1`, [offerE]), (r) => r[0].status === 'cancelled');
+await expectOk('verification data (whatsapp, passport) removed', () => q(`select count(*)::int n from verification_requests where user_id=$1`, [erin]), (r) => r[0].n === 0);
+await expectOk('push tokens removed', () => q(`select count(*)::int n from expo_push_tokens where user_id=$1`, [erin]), (r) => r[0].n === 0);
+await expectOk('trade history kept for the other party', () => as(bob, `select id from trades where id=$1`, [tE]), (r) => r.length === 1);
+await expectOk('username is free again', () => as(null, `select is_username_available('erin') v`, [], 'anon'), (r) => r[0].v === true);
+await expectOk('second call is a no-op', () => as(null, `select service_delete_account($1) p`, [erin], 'service_role'), (r) => r[0].p.length === 0);
+await expectErr('other verification requests still cannot be deleted', 'DELETE_NOT_ALLOWED', () => q(`delete from verification_requests where user_id=$1`, [alice]));
+await expectErr('deletion flag for one user does not unlock another', 'DELETE_NOT_ALLOWED', () => db.transaction(async (tx) => {
+  await tx.query(`select set_config('rimex.account_deletion', $1, true)`, [erin]);
+  await tx.query(`delete from verification_requests where user_id=$1`, [alice]);
+}));
+
+console.log('\n── block a user (App Store 1.2)');
+const gina = await newUser('gina', 'Gina Owner');
+const hamid = await newUser('hamid', 'Hamid Taker');
+await q(`update profiles set status='verified' where id in ($1,$2)`, [gina, hamid]);
+const offerG = (await as(gina, `select create_offer('RUB',4.5,900,true,null) id`))[0].id;
+const tG = (await as(hamid, `select start_trade($1, 100) id`, [offerG]))[0].id;
+await expectErr('cannot block yourself', 'INVALID_USER', () => as(gina, `select block_user($1)`, [gina]));
+await expectErr('anon cannot block', /permission denied/, () => as(null, `select block_user($1)`, [hamid], 'anon'));
+await expectErr('user cannot insert blocks directly', /permission denied/, () => as(gina, `insert into user_blocks (blocker_id, blocked_id) values ($1,$2)`, [gina, hamid]));
+await expectOk('gina blocks hamid', () => as(gina, `select block_user($1)`, [hamid]));
+await expectOk('blocking twice is fine', () => as(gina, `select block_user($1)`, [hamid]));
+await expectOk('gina sees her block', () => as(gina, `select blocked_id from user_blocks`), (r) => r.length === 1 && r[0].blocked_id === hamid);
+await expectOk('hamid cannot see who blocked him', () => as(hamid, `select * from user_blocks`), (r) => r.length === 0);
+await expectErr('blocked user cannot message', 'BLOCKED', () => as(hamid, `insert into messages (trade_id, sender_id, type, body) values ($1,$2,'text','hey')`, [tG, hamid]));
+await expectErr('blocker cannot message either', 'BLOCKED', () => as(gina, `insert into messages (trade_id, sender_id, type, body) values ($1,$2,'text','hey')`, [tG, gina]));
+await expectOk('trade can still be cancelled (system message goes through)', () => as(hamid, `select cancel_trade($1)`, [tG]));
+await expectErr('blocked user cannot start a new trade', 'BLOCKED', () => as(hamid, `select start_trade($1, 100)`, [offerG]));
+await expectOk('offer stays open after refused trade', () => q(`select status from offers where id=$1`, [offerG]), (r) => r[0].status === 'open');
+await expectOk('gina unblocks hamid', () => as(gina, `select unblock_user($1)`, [hamid]));
+await expectOk('trading works again', () => as(hamid, `select start_trade($1, 100) id`, [offerG]), (r) => r.length === 1);
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
