@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Hawwili",
+    "name": "Rim-ex",
     "committee": "Committee",
     "configMissing": "Supabase environment variables are missing. Create .env.local from .env.example."
   },
@@ -281,7 +281,7 @@
     "usernameHint": "Lowercase English letters, digits and _, 3 to 20",
     "password": "Password",
     "generate": "Generate",
-    "linked": "Their Hawwili user account",
+    "linked": "Their Rim-ex user account",
     "linkedHint": "Optional. Prevents conflicts of interest: they won't see requests or reports for this account.",
     "searchUser": "Search by username or name",
     "create": "Create",
@@ -336,7 +336,7 @@
   "overview": {
     "title": "Dashboard",
     "hello": "Hello, {{name}}",
-    "subtitle": "Here's what's happening on Hawwili right now. Numbers update live.",
+    "subtitle": "Here's what's happening on Rim-ex right now. Numbers update live.",
     "kpiPending": "Verifications waiting",
     "kpiReports": "Open reports",
     "kpiActive": "Trades in progress",

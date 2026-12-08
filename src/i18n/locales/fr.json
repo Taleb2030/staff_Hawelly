@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Hawwili",
+    "name": "Rim-ex",
     "committee": "Comité",
     "configMissing": "Les variables Supabase sont manquantes. Créez .env.local à partir de .env.example."
   },
@@ -281,7 +281,7 @@
     "usernameHint": "Lettres minuscules, chiffres et _, de 3 à 20",
     "password": "Mot de passe",
     "generate": "Générer",
-    "linked": "Son compte utilisateur Hawwili",
+    "linked": "Son compte utilisateur Rim-ex",
     "linkedHint": "Facultatif. Évite les conflits d'intérêts : il ne verra pas les demandes ni les signalements de ce compte.",
     "searchUser": "Rechercher par nom d'utilisateur ou nom",
     "create": "Créer",
@@ -336,7 +336,7 @@
   "overview": {
     "title": "Tableau de bord",
     "hello": "Bonjour, {{name}}",
-    "subtitle": "Ce qui se passe sur Hawwili en ce moment. Les chiffres se mettent à jour en direct.",
+    "subtitle": "Ce qui se passe sur Rim-ex en ce moment. Les chiffres se mettent à jour en direct.",
     "kpiPending": "Vérifications en attente",
     "kpiReports": "Signalements ouverts",
     "kpiActive": "Transactions en cours",

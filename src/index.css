@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
- * حوّلي: نظام الألوان (مشترك بين موقع المستخدمين وموقع اللجنة)
- * لون أساسي واحد (الأخضر المائل للأزرق = ثقة) + لون مميز ذهبي (من علم موريتانيا).
+ * ريم-أكس: نظام الألوان، نفس ألوان التطبيق (الخيار A "زمردي مُنقّح")
+ * لون أساسي واحد (أخضر الشعار الزمردي) + لون مميز ذهبي (عملة الشعار).
  * المحايدات مائلة قليلاً نحو الأخضر. كل الأزواج تحقق WCAG AA (4.5:1 للنص) في الوضعين.
  * الوضع الداكن يتبع إعداد الهاتف.
  */
@@ -10,8 +10,8 @@
 @theme {
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius-card: 1.25rem;
-  --shadow-card: 0 1px 2px rgb(15 36 33 / 0.04), 0 4px 16px -4px rgb(15 36 33 / 0.08);
-  --shadow-float: 0 10px 40px -10px rgb(15 36 33 / 0.25);
+  --shadow-card: 0 1px 2px rgb(16 32 26 / 0.04), 0 4px 16px -4px rgb(16 32 26 / 0.08);
+  --shadow-float: 0 10px 40px -10px rgb(16 32 26 / 0.25);
 }
 
 @theme inline {
@@ -62,92 +62,92 @@
 
 :root {
   color-scheme: light;
-  --background: #f1f5f4;
+  --background: #f5f8f6;
   --surface: #ffffff;
-  --surface-2: #e7efed;
-  --foreground: #0f2421;
-  --foreground-2: #3b4f4c;
-  --muted: #566865;
-  --border: #d8e4e1;
+  --surface-2: #ebf1ee;
+  --foreground: #10201a;
+  --foreground-2: #3b4b44;
+  --muted: #5a6b63;
+  --border: #dce5e0;
 
-  --primary: #0f766e;
-  --primary-hover: #0b5f58;
+  --primary: #087a55;
+  --primary-hover: #066245;
   --primary-foreground: #ffffff;
-  --primary-soft: #e3f3f0;
-  --link: #0f766e;
+  --primary-soft: #e3f3ec;
+  --link: #087a55;
 
-  --accent: #a87412;
-  --accent-soft: #fbf1dc;
-  --accent-text: #7f560a;
+  --accent: #b07a12;
+  --accent-soft: #fbf2de;
+  --accent-text: #7f5608;
 
   --success: #137337;
-  --success-soft: #e6f5ea;
+  --success-soft: #e7f5ec;
   --success-solid: #047857;
   --warning: #9a5806;
-  --warning-soft: #fcf0dc;
-  --danger: #bf2630;
-  --danger-soft: #fceaea;
+  --warning-soft: #fcf1dd;
+  --danger: #c0262d;
+  --danger-soft: #fcebeb;
   --verified: #02679f;
-  --info-soft: #e4f1f9;
+  --info-soft: #e5f1f9;
 
-  --chat-bg: #ece7df;
-  --chat-mine: #d8f3e6;
+  --chat-bg: #eef3f0;
+  --chat-mine: #d6f0e3;
   --chat-theirs: #ffffff;
-  --chat-bar: #f5f7f6;
-  --chat-meta: #4a5d5a;
+  --chat-bar: #f5f8f6;
+  --chat-meta: #4f5f58;
 
-  /* البطاقة الرئيسية في الوضع الفاتح: نعناعي إلى كريمي، بنص داكن */
-  --hero-from: #bfe3db;
-  --hero-to: #ecdcb3;
-  --hero-fg: #0f2421;
-  --hero-fg-2: #2e4844;
-  --hero-tile: rgb(255 255 255 / 0.45);
-  --hero-tile-active: rgb(255 255 255 / 0.85);
-  --hero-ring: rgb(15 118 110 / 0.14);
-  --hero-ring-active: #0f766e;
+  /* البطاقة الرئيسية: نفس التدرّج الزمردي في التطبيق، بنص أبيض */
+  --hero-from: #08774f;
+  --hero-to: #05432f;
+  --hero-fg: #ffffff;
+  --hero-fg-2: rgb(255 255 255 / 0.9);
+  --hero-tile: rgb(255 255 255 / 0.12);
+  --hero-tile-active: rgb(255 255 255 / 0.2);
+  --hero-ring: rgb(255 255 255 / 0.18);
+  --hero-ring-active: rgb(255 255 255 / 0.75);
 
-  --chart-1: #0d9488;
+  --chart-1: #0b8f62;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --background: #0d1918;
-    --surface: #142422;
-    --surface-2: #1b302d;
-    --foreground: #e6f0ee;
-    --foreground-2: #c3d3d0;
-    --muted: #9db1ae;
-    --border: #284541;
+    --background: #0c1210;
+    --surface: #141c19;
+    --surface-2: #1b2622;
+    --foreground: #eaf2ee;
+    --foreground-2: #c3d0ca;
+    --muted: #93a59c;
+    --border: #26342e;
 
-    --primary: #0f7068;
-    --primary-hover: #0c5e57;
+    --primary: #0b875e;
+    --primary-hover: #08704e;
     --primary-foreground: #ffffff;
-    --primary-soft: #12302c;
-    --link: #5fdac9;
+    --primary-soft: #12301f;
+    --link: #4fd6a0;
 
-    --accent: #e3b453;
-    --accent-soft: #2e2512;
-    --accent-text: #e3b453;
+    --accent: #f0c14b;
+    --accent-soft: #2b2413;
+    --accent-text: #f0c14b;
 
     --success: #4ade80;
-    --success-soft: #0f2a1b;
+    --success-soft: #10291b;
     --success-solid: #047857;
     --warning: #fbbf24;
-    --warning-soft: #2d2410;
+    --warning-soft: #2c2311;
     --danger: #f87171;
-    --danger-soft: #351719;
+    --danger-soft: #341819;
     --verified: #38bdf8;
-    --info-soft: #0d2533;
+    --info-soft: #0e2430;
 
-    --chat-bg: #0f1e1d;
-    --chat-mine: #155049;
-    --chat-theirs: #1b302d;
-    --chat-bar: #142422;
-    --chat-meta: #bccfcb;
+    --chat-bg: #0a0f0d;
+    --chat-mine: #0b6f4d;
+    --chat-theirs: #1b2622;
+    --chat-bar: #141c19;
+    --chat-meta: #bcc9c3;
 
-    --hero-from: #0c524c;
-    --hero-to: #072e2b;
+    --hero-from: #0b5c40;
+    --hero-to: #06362a;
     --hero-fg: #ffffff;
     --hero-fg-2: rgb(255 255 255 / 0.9);
     --hero-tile: rgb(255 255 255 / 0.08);
@@ -155,7 +155,7 @@
     --hero-ring: rgb(255 255 255 / 0.15);
     --hero-ring-active: rgb(255 255 255 / 0.7);
 
-    --chart-1: #26b5a4;
+    --chart-1: #34c38f;
   }
 }
 
